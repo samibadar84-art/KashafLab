@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kashaf Diagnostic Lab | Visitor Management System</title>
+    <meta name="description" content="Comprehensive Visitor Management System for Kashaf Diagnostic Lab - Efficient registration, search, and WhatsApp integration.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="light-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-wrapper">
+                    <svg viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg" class="perfect-logo">
+                        <!-- Red Crescent (Precisely drawn) -->
+                        <path d="M150,30 A100,100 0 1,0 150,220 A85,85 0 1,1 150,30" fill="#ED1C24"/>
+                        
+                        <!-- Blue Square Grid (5x4) -->
+                        <g fill="#2E3192">
+                            <!-- Column 1 -->
+                            <rect x="20" y="105" width="16" height="16" rx="2"/>
+                            <rect x="20" y="128" width="16" height="16" rx="2"/>
+                            <rect x="20" y="151" width="16" height="16" rx="2"/>
+                            
+                            <!-- Column 2 -->
+                            <rect x="43" y="82" width="16" height="16" rx="2"/>
+                            <rect x="43" y="105" width="16" height="16" rx="2"/>
+                            <rect x="43" y="128" width="16" height="16" rx="2"/>
+                            <rect x="43" y="151" width="16" height="16" rx="2"/>
+                            <rect x="43" y="174" width="16" height="16" rx="2"/>
+
+                            <!-- Column 3 -->
+                            <rect x="66" y="82" width="16" height="16" rx="2"/>
+                            <rect x="66" y="105" width="16" height="16" rx="2"/>
+                            <rect x="66" y="128" width="16" height="16" rx="2"/>
+                            <rect x="66" y="151" width="16" height="16" rx="2"/>
+                            <rect x="66" y="174" width="16" height="16" rx="2"/>
+
+                            <!-- Column 4 -->
+                            <rect x="89" y="105" width="16" height="16" rx="2"/>
+                            <rect x="89" y="128" width="16" height="16" rx="2"/>
+                            <rect x="89" y="151" width="16" height="16" rx="2"/>
+
+                            <!-- Column 5 (Inside Crescent) -->
+                            <rect x="112" y="128" width="16" height="16" rx="2"/>
+                            <rect x="112" y="151" width="16" height="16" rx="2"/>
+                        </g>
+                        
+                        <!-- Main Text Group -->
+                        <g transform="translate(180, 110)">
+                            <text font-family="'Outfit', sans-serif" font-weight="900" font-size="70" fill="#2E3192" letter-spacing="-2">KASHAF</text>
+                            <text y="40" font-family="'Outfit', sans-serif" font-weight="800" font-size="34" fill="#ED1C24" letter-spacing="0">DIAGNOSTIC LAB</text>
+                            
+                            <!-- Underline -->
+                            <rect y="58" width="310" height="4" fill="#2E3192"/>
+                            
+                            <!-- Tagline -->
+                            <text y="92" font-family="'Outfit', sans-serif" font-weight="600" font-size="22" fill="#2E3192">YOUR TRUST IS OUR ASSET</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="registration">
+                    <i data-lucide="user-plus"></i>
+                    <span>Registration</span>
+                </button>
+                <button class="nav-item" data-tab="visitors">
+                    <i data-lucide="users"></i>
+                    <span>Visitor Log</span>
+                </button>
+                <button class="nav-item" data-tab="remarks">
+                    <i data-lucide="message-square"></i>
+                    <span>Remarks</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="themeToggle" class="theme-toggle">
+                    <i data-lucide="moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="globalSearch" placeholder="Search visitors by name, CNIC, or contact...">
+                </div>
+                <div class="user-profile">
+                    <span id="currentDate"></span>
+                    <div class="avatar">K</div>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <section id="dashboardTab" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i data-lucide="users"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Visitors</h3>
+                            <p class="stat-value" id="totalVisitors">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i data-lucide="clock"></i></div>
+                        <div class="stat-info">
+                            <h3>Active Now</h3>
+                            <p class="stat-value" id="activeVisitors">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i data-lucide="check-circle"></i></div>
+                        <div class="stat-info">
+                            <h3>Completed</h3>
+                            <p class="stat-value" id="completedVisits">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <div class="section-header">
+                        <h2>Recent Visitors</h2>
+                        <button class="btn-link" onclick="switchTab('visitors')">View All</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="recentVisitorsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Purpose</th>
+                                    <th>In Time</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Registration Tab -->
+            <section id="registrationTab" class="tab-content">
+                <div class="form-container glass">
+                    <div class="form-header">
+                        <h2>Visitor Registration</h2>
+                        <p>Capture details for daily visitors</p>
+                    </div>
+                    <form id="registrationForm" class="visitor-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="visitorName">Full Name *</label>
+                                <input type="text" id="visitorName" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="visitorAge">Age *</label>
+                                <input type="number" id="visitorAge" required placeholder="25">
+                            </div>
+                            <div class="form-group">
+                                <label for="visitorGender">Gender *</label>
+                                <select id="visitorGender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="visitorCNIC">CNIC (Optional)</label>
+                                <input type="text" id="visitorCNIC" placeholder="42101-XXXXXXX-X">
+                            </div>
+                            <div class="form-group">
+                                <label for="visitorContact">Contact Number *</label>
+                                <input type="tel" id="visitorContact" required placeholder="03XXXXXXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="visitorPurpose">Purpose of Visit *</label>
+                                <input type="text" id="visitorPurpose" required placeholder="Diagnostic Test / Report Pickup">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="visitorAddress">Address</label>
+                                <textarea id="visitorAddress" rows="2" placeholder="Street, Area, City"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="inTime">In Time</label>
+                                <input type="time" id="inTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="outTime">Expected Out Time</label>
+                                <input type="time" id="outTime">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="visitorRemarks">Remarks / Feedback</label>
+                                <textarea id="visitorRemarks" rows="3" placeholder="Enter any specific remarks..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="reset" class="btn-secondary">Clear Form</button>
+                            <button type="submit" class="btn-primary">Register Visitor</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Visitor Log Tab -->
+            <section id="visitorsTab" class="tab-content">
+                <div class="list-header">
+                    <h2>Visitor Management</h2>
+                    <div class="filter-bar">
+                        <div class="filter-group">
+                            <label>Filter By:</label>
+                            <select id="filterType">
+                                <option value="all">All Fields</option>
+                                <option value="name">Name</option>
+                                <option value="cnic">CNIC</option>
+                                <option value="contact">Contact</option>
+                            </select>
+                        </div>
+                        <input type="text" id="logSearch" placeholder="Search in log...">
+                        <button class="btn-export" onclick="exportData()">
+                            <i data-lucide="download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container glass">
+                    <table id="visitorLogTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>CNIC / Contact</th>
+                                <th>Purpose</th>
+                                <th>In/Out Time</th>
+                                <th>Remarks</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="visitorLogBody">
+                            <!-- Data populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Remarks Tab -->
+            <section id="remarksTab" class="tab-content">
+                <div class="list-header">
+                    <h2>Visitor Remarks & Feedback</h2>
+                    <p>Review and filter visitors based on their remarks</p>
+                </div>
+                <div class="remarks-grid" id="remarksGrid">
+                    <!-- Remarks cards populated by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Visitor Details -->
+    <div id="visitorModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <div id="modalDetails"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
