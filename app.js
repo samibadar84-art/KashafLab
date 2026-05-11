@@ -39,6 +39,9 @@ function switchTab(target) {
     if (target === 'remarks') {
         renderRemarks();
     }
+    if (target === 'addresses') {
+        renderAddresses();
+    }
 }
 
 // --- Theme Toggle ---
@@ -181,6 +184,35 @@ function renderRemarks() {
     if (visitorsWithRemarks.length === 0) {
         grid.innerHTML = '<p style="grid-column: span 3; text-align: center; opacity: 0.5;">No remarks found.</p>';
     }
+}
+
+function renderAddresses() {
+    const grid = document.getElementById('addressGrid');
+    const visitorsWithAddress = visitors.filter(v => v.address && v.address.trim() !== '');
+    
+    grid.innerHTML = visitorsWithAddress.map(v => `
+        <div class="remark-card address-card" style="border-left-color: var(--primary-red)">
+            <div class="remark-header">
+                <span class="remark-author">${v.name}</span>
+                <span class="remark-date">${v.contact}</span>
+            </div>
+            <p class="remark-text" style="font-style: normal; margin-top: 1rem;">
+                <i data-lucide="map-pin" class="icon-sm" style="color: var(--primary-red)"></i> 
+                ${v.address}
+            </p>
+            <div class="remark-actions" style="margin-top: 1.5rem;">
+                <button class="btn-icon btn-whatsapp" onclick="contactWhatsApp('${v.contact}')" title="Contact on WhatsApp">
+                    <i data-lucide="message-circle"></i> WhatsApp
+                </button>
+                <button class="btn-link" onclick="viewDetails(${v.id})">Details</button>
+            </div>
+        </div>
+    `).join('');
+    
+    if (visitorsWithAddress.length === 0) {
+        grid.innerHTML = '<p style="grid-column: span 3; text-align: center; opacity: 0.5;">No address guidelines found.</p>';
+    }
+    lucide.createIcons();
 }
 
 // --- Dashboard Logic ---

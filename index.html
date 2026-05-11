@@ -83,6 +83,10 @@
                     <i data-lucide="message-square"></i>
                     <span>Remarks</span>
                 </button>
+                <button class="nav-item" data-tab="addresses">
+                    <i data-lucide="map-pin"></i>
+                    <span>Addresses</span>
+                </button>
             </nav>
             <div class="sidebar-footer">
                 <button id="themeToggle" class="theme-toggle">
@@ -265,6 +269,17 @@
                 </div>
                 <div class="remarks-grid" id="remarksGrid">
                     <!-- Remarks cards populated by JS -->
+                </div>
+            </section>
+
+            <!-- Addresses Tab -->
+            <section id="addressesTab" class="tab-content">
+                <div class="list-header">
+                    <h2>Visitor Addresses & Guidelines</h2>
+                    <p>Access location information provided by visitors</p>
+                </div>
+                <div class="address-grid" id="addressGrid">
+                    <!-- Address cards populated by JS -->
                 </div>
             </section>
         </main>
